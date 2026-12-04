@@ -331,27 +331,40 @@
 
                 const printer = "{{ restaurant.printer_name|default:'Microsoft Print to PDF' }}";
 
-                // Monta o HTML da comanda
+                // Monta o HTML da comanda (FONTE MAIOR E NEGRITO)
                 let html = `
                     <html>
                     <head>
                         <style>
                             body {
                                 font-family: 'Courier New', monospace;
-                                font-size: 14px;
+                                font-size: 18px; /* Aumentado de 14px para 18px */
+                                font-weight: bold; /* Força tudo em negrito */
                                 width: 80mm;
                                 padding: 10px;
+                                color: #000;
                             }
-                            h1 { text-align: center; font-size: 16px; }
-                            hr { border: 1px dashed #000; }
-                            .item { margin-bottom: 8px; }
-                            .total { font-weight: bold; font-size: 16px; text-align: right; }
+                            h1 { 
+                                text-align: center; 
+                                font-size: 22px; /* Título maior */
+                                font-weight: 900; 
+                                margin-bottom: 10px;
+                            }
+                            p { margin: 5px 0; }
+                            hr { border: 1px dashed #000; margin: 10px 0; }
+                            .item { margin-bottom: 12px; }
+                            .total { 
+                                font-weight: 900; 
+                                font-size: 22px; /* Total bem grande */
+                                text-align: right; 
+                                margin-top: 10px;
+                            }
                         </style>
                     </head>
                     <body>
                         <h1>{{ restaurant.name }}</h1>
-                        <p><strong>Comanda:</strong> #{{ session.id }}</p>
-                        <p><strong>Mesa:</strong> {{ table.number }}{% if table.name %} - {{ table.name }}{% endif %}</p>
+                        <p>Comanda: #{{ session.id }}</p>
+                        <p>Mesa: {{ table.number }}{% if table.name %} - {{ table.name }}{% endif %}</p>
                         <hr>
                 `;
 
@@ -359,10 +372,10 @@
                     html += `
                         <div class="item">
                             {% if item.weight %}
-                                <strong>{{ item.product_name }}</strong><br>
+                                {{ item.product_name }}<br>
                                 {{ item.weight }} kg &times; R$ {{ item.unit_price }}<br>
                             {% else %}
-                                <strong>{{ item.quantity }}x {{ item.product_name }}</strong><br>
+                                {{ item.quantity }}x {{ item.product_name }}<br>
                             {% endif %}
                             {% if item.variation_name %}{{ item.variation_name }}<br>{% endif %}
                             {% for addon in item.addons.all %}+ {{ addon.addon_name }}<br>{% endfor %}
@@ -398,8 +411,10 @@
                 // Espera o iframe carregar
                 iframe.onload = async function () {
                     try {
-                        // Cria uma imagem do iframe (usando html2canvas)
-                        const canvas = await html2canvas(iframe.contentDocument.body);
+                        // Aumenta a escala do canvas (scale: 2) para a imagem não ficar borrada
+                        const canvas = await html2canvas(iframe.contentDocument.body, {
+                            scale: 2 
+                        });
 
                         const imageData = canvas.toDataURL('image/png');
 
@@ -459,7 +474,6 @@
         }
 
         document.getElementById("close-modal-overlay").addEventListener("click", closeCloseModal);
-        
     </script>
 
 </body>

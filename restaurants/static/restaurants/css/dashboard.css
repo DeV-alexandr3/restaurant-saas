@@ -1578,14 +1578,14 @@ main {
 
     /* 3. Texto geral AINDA MAIOR */
     body, p, span, td, th, div {
-        font-size: 22px !important;  /* Era 18px, agora 22px */
-        line-height: 1.5 !important;
+        font-size: 26px !important;  /* Era 18px, agora 22px */
+        line-height: 1.4 !important;
     }
 
     /* 4. Títulos gigantes */
     h1, h2, h3 {
-        font-size: 28px !important;  /* Era 24px, agora 28px */
-        font-weight: 800 !important;
+        font-size: 32px !important;  /* Era 24px, agora 28px */
+        font-weight: 900 !important;
         margin-bottom: 14px !important;
     }
 
